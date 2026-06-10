@@ -3,10 +3,10 @@
 **Disciplina:** Inteligência Artificial e Computacional (0700M8) · CESUPA · Prof. Daniel Leal Souza · 2026.1
 **Modalidade:** Opção B — Aplicação / Produto · **Modelo de inferência:** Mamdani
 **Turma:** CC5MA / CC5NA *(preencher)*
-**Equipe (3 integrantes):** *Nome 1*, *Nome 2*, *Nome 3*
-**Repositório GitHub:** *https://github.com/SEU-USUARIO/fuzzy-credito-evolutivo*
+**Equipe (3 integrantes):** *Pedro Paulo Bezerra — 24070313*, *Yuri Monteiro Alencar Aguiar — 24070309*, *João Vitor Rath de Souza Franco — 24070338*
+**Repositório GitHub:** *https://github.com/pedropmbf/projeto-IA*
 
-> Este documento é a fonte do PDF técnico da Parte 1. Exporte para PDF (ex.: VS Code / Pandoc) mantendo as figuras de `experimentos/resultados/`.
+> PDF técnico da Parte 1. As figuras estão embutidas; os artefatos correspondentes ficam em `experimentos/resultados/`.
 
 ---
 
@@ -107,6 +107,9 @@ A justificativa da forma: triangular é simples, interpretável e suficiente; a 
 nenhuma função seja estreita demais (perdendo o caráter fuzzy) nem larga a ponto de tornar o sistema
 indiferente.
 
+![Funções de pertinência das 4 entradas e da saída (sistema expert)](../experimentos/resultados/parte1_pertinencias.png)
+*Figura 1 — Funções de pertinência (3 termos triangulares por variável).*
+
 ### 4.3 Base de regras (22 regras)
 
 A base tem **22 regras** SE–ENTÃO (acima do mínimo de 12), derivadas de conhecimento de domínio sobre
@@ -183,9 +186,12 @@ Cobrem casos baixos, médios, altos, **fronteiriços**, **conflitantes** e **cr�
 *"Bom score, alta exposição → APROVAR (28,3)"* evidencia a **inversão de sinal** capturada pelas regras.
 
 ### 7.2 Evidência visual
-- **Funções de pertinência:** `parte1_pertinencias.png`.
+- **Funções de pertinência:** `parte1_pertinencias.png` (Figura 1, §4.2).
 - **Superfícies de controle:** `parte1_superficies_controle.png` (risco × comprometimento×score e
   risco × estabilidade×valor_garantia), evidenciando o comportamento não-linear.
+
+![Superfícies de controle do sistema fuzzy](../experimentos/resultados/parte1_superficies_controle.png)
+*Figura 2 — Superfícies de controle: o risco varia de forma não-linear com as entradas.*
 
 ### 7.3 Comparação com método simples (no conjunto de teste)
 Arquivo: `experimentos/resultados/parte1_comparacao_metodo_simples.csv`.

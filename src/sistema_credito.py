@@ -66,7 +66,7 @@ ESPEC_SAIDA = {
 ORDEM_VARIAVEIS = list(ESPEC_ENTRADAS.keys()) + [ESPEC_SAIDA["nome"]]
 
 # --------------------------------------------------------------------------- #
-# Base de regras (18 regras) -- conhecimento de dominio sobre risco de credito
+# Base de regras (22 regras) -- conhecimento de dominio sobre risco de credito
 # --------------------------------------------------------------------------- #
 REGRAS_ESPEC = [
     # score x comprometimento (nucleo da decisao)

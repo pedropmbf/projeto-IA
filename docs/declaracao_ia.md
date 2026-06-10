@@ -2,7 +2,7 @@
 
 **Projeto:** Sistema Fuzzy-Evolutivo para Avaliação de Risco de Crédito (Partes 1 e 2)
 **Disciplina:** Inteligência Artificial e Computacional (0700M8) — CESUPA — 2026.1
-**Equipe (3 integrantes):** *Nome 1*, *Nome 2*, *Nome 3*
+**Equipe (3 integrantes):** *Pedro Paulo Bezerra — 24070313*, *Yuri Monteiro Alencar Aguiar — 24070309*, *João Vitor Rath de Souza Franco — 24070338*
 
 A equipe declara, com transparência, o uso de ferramentas de IA generativa no desenvolvimento deste
 trabalho, conforme exigido pela atividade. **Todo o material entregue foi revisado criticamente,
@@ -30,6 +30,3 @@ A equipe compreende os conceitos de lógica fuzzy (fuzzificação, inferência M
 Computação Evolutiva (representação, aptidão, operadores, convergência) empregados, e está apta a
 explicar e defender tecnicamente cada decisão de projeto e implementação. O uso de IA serviu como apoio
 à produtividade, **não como substituto da compreensão ou da revisão humana**.
-
-> *Observação para a equipe:* ajustem os nomes, a turma e detalhem na coluna "Prompt/comando resumido"
-> os usos reais de cada integrante antes da entrega.

@@ -99,6 +99,13 @@ def plot_agregado(explicacao, lo, hi):
     return fig
 
 
+def mostrar_figura(fig):
+    """Renderiza a figura no Streamlit e a fecha (evita acumulo de figuras
+    abertas na memoria a cada rerun -- matplotlib avisa a partir de 20)."""
+    st.pyplot(fig)
+    plt.close(fig)
+
+
 # --------------------------------------------------------------------------- #
 # Cabecalho e barra lateral
 # --------------------------------------------------------------------------- #
@@ -167,7 +174,7 @@ with aba_aval:
 
     col_a, col_b = st.columns([1.1, 1])
     with col_a:
-        st.pyplot(plot_agregado(exp, sistema.saida.lo, sistema.saida.hi))
+        mostrar_figura(plot_agregado(exp, sistema.saida.lo, sistema.saida.hi))
     with col_b:
         st.subheader("Pertinência das entradas")
         linhas = []
@@ -192,10 +199,10 @@ with aba_aval:
 # --------------------------------------------------------------------------- #
 with aba_modelo:
     st.subheader("Funções de pertinência")
-    st.pyplot(plot_pertinencias(sistema))
+    mostrar_figura(plot_pertinencias(sistema))
     st.subheader(f"Base de regras ({len(sistema.regras)} regras)")
     st.dataframe(pd.DataFrame(tabela_regras(sistema.regras)), hide_index=True,
-                 use_container_width=True)
+                 width="stretch")
 
 # --------------------------------------------------------------------------- #
 # Aba 3 — Otimizacao evolutiva
@@ -240,7 +247,7 @@ with aba_otim:
         ax.set_title("Convergência")
         ax.legend()
         ax.grid(alpha=0.3)
-        st.pyplot(fig)
+        mostrar_figura(fig)
         st.success("Modelo otimizado salvo na sessão — selecione 'Fuzzy Otimizado (sessão atual)' "
                    "na barra lateral para usá-lo na avaliação.")
 
@@ -274,4 +281,12 @@ with aba_lote:
     df["risco"] = np.round(scores, 1)
     df["decisão"] = [decidir(s) for s in scores]
     df["real"] = np.where(y_te == 1, "inadimplente", "bom")
+
+    st.caption(f"{len(df)} clientes avaliados — exibindo os primeiros 50.")
     st.dataframe(df.head(50), hide_index=True, width="stretch")
+    st.download_button(
+        "⬇️ Baixar avaliação completa (CSV)",
+        data=df.to_csv(index=False).encode("utf-8"),
+        file_name="avaliacao_lote.csv",
+        mime="text/csv",
+    )

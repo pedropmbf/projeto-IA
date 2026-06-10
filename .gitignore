@@ -19,3 +19,10 @@ Thumbs.db
 
 # NAO ignoramos experimentos/resultados/ nem data/*.csv:
 # os resultados e dados de exemplo fazem parte da entrega (lauda exige).
+
+# Documentos INTERNOS da equipe (apoio de estudo/apresentacao) -- NAO subir ao GitHub.
+# Nao sao exigidos pela lauda e a auditoria revela pontos fracos internos.
+docs/guia_apresentacao.md
+docs/auditoria_projeto.md
+docs/referencia_laudas.md
+docs/slides_outline.md

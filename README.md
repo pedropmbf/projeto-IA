@@ -9,10 +9,10 @@
 |---|---|
 | **Disciplina** | Inteligência Artificial e Computacional (0700M8) |
 | **Turma** | CC5MA / CC5NA *(preencher)* |
-| **Equipe (3 integrantes)** | *Nome 1 — matrícula* · *Nome 2 — matrícula* · *Nome 3 — matrícula* |
+| **Equipe (3 integrantes)** | *Pedro Paulo Bezerra — 24070313* · *YURI MONTEIRO ALENCAR AGUIAR — 24070309* · *JOAO VITOR RATH DE SOUZA FRANCO — 24070338*|
 | **Parte 1 — Modalidade** | Opção B (Aplicação/Produto) · Inferência **Mamdani** |
 | **Parte 2 — Algoritmos** | **Algoritmo Genético (AG)** e **Otimização por Enxame de Partículas (PSO)** |
-| **Repositório** | *https://github.com/SEU-USUARIO/fuzzy-credito-evolutivo (preencher)* |
+| **Repositório** | *https://github.com/pedropmbf/projeto-IA* |
 
 ---
 
@@ -37,7 +37,7 @@ uma base de dados rotulada. Esse acoplamento é exatamente a **integração Fuzz
 ```
 
 ### O que cada parte entrega
-- **Parte 1 (Fuzzy):** o motor Mamdani funcional, 4 entradas + 1 saída, 18 regras, superfícies de
+- **Parte 1 (Fuzzy):** o motor Mamdani funcional, 4 entradas + 1 saída, 22 regras, superfícies de
   controle, cenários de teste e comparação com baseline. Entregável **independente**.
 - **Parte 2 (Evolutiva):** o motor AG/PSO que otimiza o fuzzy, com 5+ execuções por semente, curvas de
   convergência, comparação AG × PSO × busca aleatória × sem otimização.
@@ -66,8 +66,8 @@ uma base de dados rotulada. Esse acoplamento é exatamente a **integração Fuzz
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/SEU-USUARIO/fuzzy-credito-evolutivo.git
-cd fuzzy-credito-evolutivo
+git clone https://github.com/pedropmbf/projeto-IA
+cd projeto-IA
 
 # 2. (Opcional) criar ambiente virtual
 python -m venv .venv
@@ -110,7 +110,7 @@ pytest -v
 ## 5. Estrutura do repositório
 
 ```
-fuzzy-credito-evolutivo/
+projeto-IA/
 ├── README.md                  # este arquivo
 ├── requirements.txt
 ├── data/
@@ -123,7 +123,7 @@ fuzzy-credito-evolutivo/
 │   │   ├── variaveis.py       # variável linguística + partição
 │   │   ├── regras.py          # representação de regra e base de regras
 │   │   └── motor.py           # inferência Mamdani (single + vetorizada)
-│   ├── sistema_credito.py     # define as 4 variáveis, partições e 18 regras do crédito
+│   ├── sistema_credito.py     # define as 4 variáveis, partições e 22 regras do crédito
 │   ├── metricas.py            # acurácia, F1, AUC, matriz de confusão
 │   └── evolutivo/             # MOTOR EVOLUTIVO (Parte 2)
 │       ├── codificacao.py     # cromossomo <-> parâmetros fuzzy (encode/decode/reparo)
@@ -132,8 +132,10 @@ fuzzy-credito-evolutivo/
 │       ├── pso.py             # Particle Swarm Optimization
 │       └── baselines.py       # busca aleatória, fuzzy padrão, regressão logística
 ├── experimentos/
-│   ├── exp_parte1_fuzzy.py
-│   ├── exp_parte2_otimizacao.py
+│   ├── exp_parte1_fuzzy.py        # evidências da Parte 1 (fuzzy)
+│   ├── exp_parte2_otimizacao.py   # AG × PSO × baselines (5 sementes)
+│   ├── exp_formas_pertinencia.py  # demo: formas de pertinência (tri/trap/gauss)
+│   ├── demo_ao_vivo.py            # demo ao vivo: AG/PSO otimizando (saída por geração)
 │   └── resultados/            # saídas (gráficos, CSVs) — versionadas
 ├── tests/                     # testes pytest
 ├── app/
@@ -142,7 +144,8 @@ fuzzy-credito-evolutivo/
     ├── parte1_relatorio.md    # fonte do PDF técnico — Parte 1
     ├── parte2_relatorio.md    # fonte do PDF técnico — Parte 2
     ├── declaracao_ia.md       # declaração obrigatória de uso de IA
-    └── slides_outline.md      # roteiro dos slides
+    ├── roteiro_demo.md        # roteiro da demonstração ao vivo (terminal + dashboard)
+    └── checklist_entrega.md   # checklist dos requisitos das laudas
 ```
 
 ---

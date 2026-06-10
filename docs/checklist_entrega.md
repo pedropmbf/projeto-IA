@@ -27,7 +27,7 @@ Marque ✅ após conferir cada item no repositório. "Onde" aponta o arquivo/evi
 
 ## Parte 2 — IA Evolutiva (Protótipo com AG e PSO)
 - [ ] Problema formulado como otimização — **onde:** `docs/parte2_relatorio.md` §3
-- [ ] Representação da solução (cromossomo 35 genes) — **onde:** `src/evolutivo/codificacao.py`
+- [ ] Representação da solução (cromossomo 37 genes) — **onde:** `src/evolutivo/codificacao.py`
 - [ ] Restrições / soluções factíveis (reparo da partição) — **onde:** idem; relatório §3
 - [ ] Função de aptidão (AUC = fuzzy como fitness) — **onde:** `src/evolutivo/aptidao.py`
 - [ ] Operadores, parâmetros e critério de parada (AG e PSO) — **onde:** `ag.py`, `pso.py`; relatório §4

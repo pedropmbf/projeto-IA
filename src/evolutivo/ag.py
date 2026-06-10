@@ -41,7 +41,8 @@ def _mutacao(ind, taxa, sigma, rng):
 
 def algoritmo_genetico(aptidao, tamanho_pop=30, n_geracoes=30, taxa_cruzamento=0.9,
                        taxa_mutacao=0.1, sigma_mutacao=0.10, alpha_blx=0.5,
-                       tam_torneio=3, elitismo=2, seed=0, usar_expert=True):
+                       tam_torneio=3, elitismo=2, seed=0, usar_expert=True,
+                       verbose=False):
     rng = np.random.default_rng(seed)
 
     pop = rng.random((tamanho_pop, DIM))
@@ -53,11 +54,14 @@ def algoritmo_genetico(aptidao, tamanho_pop=30, n_geracoes=30, taxa_cruzamento=0
     fit = np.array([aptidao(ind) for ind in pop])
     hist_melhor, hist_media = [], []
 
-    for _ in range(n_geracoes):
+    for gen in range(n_geracoes):
         ordem = np.argsort(-fit)
         pop, fit = pop[ordem], fit[ordem]
         hist_melhor.append(float(fit[0]))
         hist_media.append(float(fit.mean()))
+        if verbose:
+            print(f"  [AG]  geracao {gen + 1:02d}/{n_geracoes} | "
+                  f"melhor AUC={fit[0]:.4f} | media={fit.mean():.4f}")
 
         nova = [pop[i].copy() for i in range(elitismo)]
         nova_fit = [fit[i] for i in range(elitismo)]  # elites: aptidao conhecida

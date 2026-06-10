@@ -17,7 +17,7 @@ from src.evolutivo.codificacao import DIM, vetor_expert
 
 
 def pso(aptidao, n_particulas=30, n_iteracoes=30, w_max=0.9, w_min=0.4,
-        c1=1.8, c2=1.8, v_max=0.20, seed=0, usar_expert=True):
+        c1=1.8, c2=1.8, v_max=0.20, seed=0, usar_expert=True, verbose=False):
     rng = np.random.default_rng(seed)
 
     X = rng.random((n_particulas, DIM))
@@ -51,6 +51,9 @@ def pso(aptidao, n_particulas=30, n_iteracoes=30, w_max=0.9, w_min=0.4,
 
         hist_melhor.append(gbest_fit)
         hist_media.append(float(fit.mean()))
+        if verbose:
+            print(f"  [PSO] iteracao {it + 1:02d}/{n_iteracoes} | "
+                  f"melhor AUC={gbest_fit:.4f} | media={fit.mean():.4f}")
 
     return {
         "algoritmo": "PSO",

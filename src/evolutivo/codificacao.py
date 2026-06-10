@@ -2,9 +2,9 @@
 
 REPRESENTACAO DA SOLUCAO (cromossomo)
 -------------------------------------
-Vetor real de dimensao DIM = 33, com TODOS os genes em [0, 1]:
+Vetor real de dimensao DIM = 37, com TODOS os genes em [0, 1]:
 
-  [ 3 picos x 5 variaveis = 15 genes ] + [ 18 pesos das regras = 18 genes ]
+  [ 3 picos x 5 variaveis = 15 genes ] + [ 22 pesos das regras = 22 genes ]
 
   - Genes de picos: posicao normalizada do pico no universo da variavel. Na
     decodificacao sao reordenados (sort) e separados por uma folga minima, o que
@@ -33,7 +33,7 @@ def _universos_e_picos():
 UNIVERSOS, PICOS_DEFAULT = _universos_e_picos()
 N_VARS = len(ORDEM_VARIAVEIS)        # 5
 N_GENES_PICOS = 3 * N_VARS           # 15
-DIM = N_GENES_PICOS + N_REGRAS       # 33
+DIM = N_GENES_PICOS + N_REGRAS       # 37
 
 
 def vetor_expert():

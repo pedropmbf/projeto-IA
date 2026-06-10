@@ -1,6 +1,6 @@
 algoritmo,auc_treino_media,auc_treino_desvio,auc_teste_media,auc_teste_desvio,auc_teste_melhor,avaliacoes,tempo_medio_s
-AG,0.7993,0.0039,0.7903,0.0149,0.8125,870.0,1.99
-PSO,0.7988,0.0027,0.7903,0.0114,0.801,930.0,2.14
-BuscaAleatoria,0.7798,0.0014,0.7763,0.0059,0.7842,870.0,1.92
+AG,0.7993,0.0039,0.7903,0.0149,0.8125,870.0,0.82
+PSO,0.7988,0.0027,0.7903,0.0114,0.801,930.0,0.85
+BuscaAleatoria,0.7798,0.0014,0.7763,0.0059,0.7842,870.0,0.8
 FuzzyExpert (sem otim.),0.7684,0.0,0.7603,0.0,0.7603,1.0,0.0
 RegressaoLogistica,,,0.784,0.0,0.784,,

@@ -4,10 +4,10 @@
 **Modalidade:** Opção 2 — Protótipo de programa com motor evolutivo
 **Algoritmos:** Algoritmo Genético (AG) e Otimização por Enxame de Partículas (PSO)
 **Turma:** CC5MA / CC5NA *(preencher)*
-**Equipe (3 integrantes):** *Nome 1*, *Nome 2*, *Nome 3*
-**Repositório GitHub:** *https://github.com/SEU-USUARIO/fuzzy-credito-evolutivo*
+**Equipe (3 integrantes):** *Pedro Paulo Bezerra — 24070313*, *Yuri Monteiro Alencar Aguiar — 24070309*, *João Vitor Rath de Souza Franco — 24070338*
+**Repositório GitHub:** *https://github.com/pedropmbf/projeto-IA*
 
-> Fonte do PDF técnico da Parte 2. As figuras citadas estão em `experimentos/resultados/`.
+> PDF técnico da Parte 2. As figuras estão embutidas; os artefatos correspondentes ficam em `experimentos/resultados/`.
 
 ---
 
@@ -31,7 +31,7 @@ aleatória (0,776), a regressão logística (0,784) e o sistema expert.
 - **Decisão apoiada:** entregar ao analista/mesa de risco um modelo fuzzy **mais preciso**, mantendo a
   interpretabilidade da Parte 1.
 - **Por que metaheurísticas:** a AUC do classificador fuzzy é **não convexa, não diferenciável e
-  multimodal** em função dos 33 parâmetros; metaheurísticas populacionais (AG, PSO) são adequadas a
+  multimodal** em função dos 37 parâmetros; metaheurísticas populacionais (AG, PSO) são adequadas a
   busca global nesse cenário, sem exigir derivadas.
 
 ---
@@ -40,8 +40,8 @@ aleatória (0,776), a regressão logística (0,784) e o sistema expert.
 
 | Elemento | Definição |
 |---|---|
-| **Variáveis de decisão** | 3 picos × 5 variáveis (15) + 22 pesos de regra (22) = **35 genes** |
-| **Representação** | vetor real em [0,1]^35 (`src/evolutivo/codificacao.py`) |
+| **Variáveis de decisão** | 3 picos × 5 variáveis (15) + 22 pesos de regra (22) = **37 genes** |
+| **Representação** | vetor real em [0,1]^37 (`src/evolutivo/codificacao.py`) |
 | **Restrições / factibilidade** | reparo na decodificação garante `p0<p1<p2` dentro do universo → **partição fuzzy sempre válida**; pesos ∈ [0,1] |
 | **Função objetivo (aptidão)** | **AUC** do sistema fuzzy sobre a base de treino — *o fuzzy é a função de fitness* |
 | **Sentido** | **maximização** |
@@ -56,7 +56,7 @@ aleatória (0,776), a regressão logística (0,784) e o sistema expert.
 ## 4. Motor evolutivo
 
 ### 4.1 Algoritmo Genético (`src/evolutivo/ag.py`)
-- **Codificação:** real, [0,1]^35.
+- **Codificação:** real, [0,1]^37.
 - **Seleção:** torneio (k = 3).
 - **Cruzamento:** BLX-α (α = 0,5), adequado a codificação real.
 - **Mutação:** gaussiana por gene (taxa 0,1; σ = 0,1) com **reflexão** nos limites.
@@ -66,7 +66,7 @@ aleatória (0,776), a regressão logística (0,784) e o sistema expert.
 - **Parâmetros padrão:** população = 30, gerações = 30. **Parada:** nº máximo de gerações.
 
 ### 4.2 PSO (`src/evolutivo/pso.py`)
-- **Partícula:** vetor em [0,1]^35. **Enxame:** 30 partículas, 30 iterações.
+- **Partícula:** vetor em [0,1]^37. **Enxame:** 30 partículas, 30 iterações.
 - **Atualização:** `v ← w·v + c1·r1·(pbest − x) + c2·r2·(gbest − x)`, `x ← clip(x+v, 0, 1)`.
 - **Inércia:** w decai linearmente de 0,9 → 0,4; **c1 = c2 = 1,8**; **v_max = 0,2**.
 - **Parada:** nº máximo de iterações. Mesmo orçamento de avaliações do AG (comparação justa).
@@ -115,6 +115,18 @@ amostras, teste com 300 (holdout). Orçamento ≈ 870–930 avaliações por exe
 - `parte2_barras.png` — comparação das médias de AUC de teste (com baselines).
 - `parte2_roc.png` — curva ROC (expert × melhor otimizado) no teste.
 
+![Curva de convergência (AUC de treino por geração, média ± desvio em 5 sementes)](../experimentos/resultados/parte2_convergencia.png)
+*Figura 1 — Convergência: AG e PSO sobem acima da busca aleatória e do expert.*
+
+![Distribuição da AUC de teste por método](../experimentos/resultados/parte2_boxplot_teste.png)
+*Figura 2 — Boxplot da AUC de teste nas 5 sementes.*
+
+![Comparação das médias de AUC de teste](../experimentos/resultados/parte2_barras.png)
+*Figura 3 — AUC de teste média por método (com baselines).*
+
+![Curva ROC: fuzzy expert × melhor otimizado](../experimentos/resultados/parte2_roc.png)
+*Figura 4 — Curva ROC no teste: o modelo otimizado domina o expert.*
+
 ### 6.3 Análise crítica
 - **No objetivo (treino):** AG e PSO (0,799) superam claramente a busca aleatória (0,780) e o expert
   (0,768) — a busca guiada otimiza melhor a função de aptidão.
@@ -129,7 +141,7 @@ amostras, teste com 300 (holdout). Orçamento ≈ 870–930 avaliações por exe
 
 ## 7. Limitações e riscos
 
-- O espaço de busca (35-D) é **relativamente suave**; por isso a busca aleatória é um baseline
+- O espaço de busca (37-D) é **relativamente suave**; por isso a busca aleatória é um baseline
   competitivo. Em problemas maiores, a vantagem da busca guiada tende a crescer.
 - Otimizar a AUC de treino pode causar **leve sobreajuste** (gap treino–teste ≈ 0,01 aqui, reduzido com
   mais dados). Mitigação futura: **aptidão por validação cruzada** dentro do treino.
