@@ -1,0 +1,23 @@
+#,score,comprometimento,=> RISCO,peso,estabilidade,valor_garantia
+1,Bom,Baixo,Baixo,1.0,,
+2,Bom,Medio,Baixo,1.0,,
+3,Bom,Alto,Medio,1.0,,
+4,Regular,Baixo,Baixo,1.0,,
+5,Regular,Medio,Medio,1.0,,
+6,Regular,Alto,Alto,1.0,,
+7,Ruim,Baixo,Medio,1.0,,
+8,Ruim,Medio,Alto,1.0,,
+9,Ruim,Alto,Alto,1.0,,
+10,Ruim,,Alto,1.0,Curta,
+11,Bom,,Baixo,1.0,Longa,
+12,,Alto,Alto,1.0,Curta,
+13,Ruim,,Alto,1.0,,Alto
+14,,Alto,Alto,1.0,,Alto
+15,Bom,,Baixo,1.0,,Baixo
+16,Regular,,Medio,1.0,,Medio
+17,,Baixo,Baixo,1.0,Longa,
+18,Bom,,Baixo,1.0,,Alto
+19,,Alto,Medio,1.0,Longa,
+20,,Baixo,Medio,1.0,Curta,
+21,,Baixo,Medio,1.0,,Alto
+22,Regular,Medio,Medio,1.0,Media,

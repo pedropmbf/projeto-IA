@@ -1,0 +1,4 @@
+algoritmo=AG
+seed=5
+auc_treino=0.8045
+auc_teste=0.8125

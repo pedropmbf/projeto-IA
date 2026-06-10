@@ -1,0 +1,9 @@
+# Dependencias do projeto Sistema Fuzzy-Evolutivo para Risco de Credito
+# Python >= 3.10
+
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+streamlit>=1.30
+scikit-learn>=1.3   # usado APENAS para o baseline de Regressao Logistica
+pytest>=7.4         # testes automatizados (desenvolvimento)

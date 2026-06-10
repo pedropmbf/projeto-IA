@@ -1,0 +1,8 @@
+cenario,comprometimento,score,estabilidade,valor_garantia,risco,decisao
+Excelente pagador (baixo),10,92,16.0,25,17.1,APROVAR
+Pessimo perfil (alto),88,12,1.0,135,82.8,NEGAR
+Cliente medio,48,55,7.0,78,48.0,REVISAR
+Fronteirico (limiar de decisao),60,50,5.0,90,60.3,REVISAR
+"Conflitante (score otimo, renda comprometida)",90,90,2.0,120,51.8,REVISAR
+Critico (instavel + exposto + score ruim),70,25,0.5,140,81.1,NEGAR
+"Bom score, alta exposicao",35,80,10.0,130,28.3,APROVAR
